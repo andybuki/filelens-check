@@ -138,3 +138,35 @@ details p { color: var(--muted); margin: 10px 0 0; }
 .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 14px; }
 .langs a, .langs span { margin: 0; white-space: nowrap; }
 .langs span { color: var(--text); font-weight: 600; }
+
+/* Guides (guides/*.html rendered with src/guide.html) */
+.bar-nav { display: flex; gap: 16px; }
+.article { max-width: 760px; }
+.article article { padding: 40px 0 8px; }
+.article h1 { font-size: clamp(30px, 5vw, 44px); }
+.article h2 { font-size: 24px; margin: 36px 0 10px; scroll-margin-top: 16px; }
+.article h3 { font-size: 18px; margin: 0 0 8px; }
+.article .lead { margin: 0 0 20px; max-width: none; }
+.article li { margin-bottom: 6px; }
+.kicker { margin: 0 0 8px; color: var(--accent); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+.toc { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin: 0 0 8px; }
+.toc ol { margin: 0; padding-inline-start: 20px; }
+.toc li { margin: 2px 0; }
+.table-wrap { overflow-x: auto; margin: 8px 0 12px; }
+.article table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.article th, .article td { text-align: start; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.article th { font-size: 14px; color: var(--muted); }
+.article tr:last-child td { border-bottom: 0; }
+.steps { padding-inline-start: 22px; }
+.steps li { margin-bottom: 10px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 14px; }
+@media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+.box { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line); }
+.box ul { margin: 0; padding-inline-start: 18px; }
+.box.ok { background: var(--ok-tint); }
+.box.ok h3 { color: var(--ok); }
+.box.warn { background: var(--warning-tint); }
+.box.warn h3 { color: var(--warning); }
+.note { border-inline-start: 4px solid var(--warning); background: var(--warning-tint); padding: 10px 14px; border-radius: 8px; }
+.guide-list { list-style: none; padding: 0; }
+.guide-list li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }

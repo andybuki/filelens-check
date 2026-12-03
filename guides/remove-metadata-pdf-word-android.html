@@ -1,0 +1,116 @@
+<!--guide
+{
+  "title": "How to remove metadata from PDF and Word files on Android",
+  "description": "PDF, Word, Excel and PowerPoint files keep the author's name, company, editing app and dates. Here is how to see that data on Android and share a cleaned copy, without uploading the file anywhere.",
+  "summary": "See the author, company and dates hidden in PDF, Word, Excel and PowerPoint files, and share a cleaned copy.",
+  "published": "2026-12-03",
+  "updated": "2026-12-03"
+}
+-->
+<article>
+  <p class="kicker">Guide · Documents</p>
+  <h1>How to remove metadata from PDF and Word files on Android</h1>
+  <p class="lead">Every PDF, Word, Excel and PowerPoint file carries information you never typed into it: who wrote it, which company their copy of Office is registered to, which app created it and when. This guide shows what that data is, how to check it on an Android phone, and how to share a copy without it.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#what">What document metadata contains</a></li>
+      <li><a href="#why">Why it matters</a></li>
+      <li><a href="#steps">Remove it on Android, step by step</a></li>
+      <li><a href="#limits">What is removed, and what is not</a></li>
+      <li><a href="#body">Comments and tracked changes</a></li>
+      <li><a href="#desktop">On a computer</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="what">What document metadata contains</h2>
+  <p>Metadata is stored next to the text of the document, so you do not see it while reading. It is filled in automatically from the app and the account that created or last saved the file.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File type</th><th>Typical hidden fields</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PDF</strong></td><td>Author, Title, Subject, Keywords, Creator (the app that made the original, e.g. Word or a scanner app), Producer (the PDF library and its version), creation and modification dates. Often a second copy of the same data in an XMP block.</td></tr>
+        <tr><td><strong>Word (.docx), Excel (.xlsx), PowerPoint (.pptx)</strong></td><td>Author and "last modified by", title, subject, keywords, created and modified dates, revision number, company, manager, template name, total editing time, application name and version, and any custom properties.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A PDF exported from Word usually inherits the Word document's author and title, so cleaning only the final PDF is not enough if you also send the Word file.</p>
+
+  <h2 id="why">Why it matters</h2>
+  <ul>
+    <li><strong>Reused templates.</strong> A contract or offer built from someone else's file can still show the original author or the previous client's name in its properties.</li>
+    <li><strong>Job applications.</strong> A CV can carry your current employer's company name, because that is who your Office licence is registered to.</li>
+    <li><strong>Anonymous documents.</strong> A report shared without a name can still name its author in the properties.</li>
+    <li><strong>Timelines.</strong> Creation and modification dates, revision counts and editing time show when and how long a document was worked on.</li>
+  </ul>
+  <p>Messengers and email send documents as files, so this data usually arrives unchanged. WhatsApp and Telegram re-compress photos sent as photos, but they do not rewrite PDFs or Office files.</p>
+
+  <h2 id="steps">Remove it on Android, step by step</h2>
+  <p>Android has no built-in way to show or remove document metadata. <a href="{{play}}steps" rel="noopener">FileLens</a>, a free file manager, does both on the phone; the file is not uploaded anywhere.</p>
+  <ol class="steps">
+    <li><strong>Open the file in FileLens.</strong> Browse to it, or, if it came in WhatsApp, Telegram, Gmail or your browser, tap <em>Share</em> and choose <em>Inspect with FileLens</em>.</li>
+    <li><strong>Read what it reveals.</strong> The inspector lists the author, company, editing app and dates it found, and flags them as privacy risks. For Office files it also reports comments, tracked changes, hidden sheets and hidden slides.</li>
+    <li><strong>Tap <em>Share cleaned copy</em>.</strong> FileLens writes a new file next to the original, named for example <code>contract_clean.pdf</code>, removes the metadata from it, checks that it is really gone, and opens the share menu.</li>
+    <li><strong>Send the cleaned copy.</strong> Your original stays untouched. If cleaning fails for any reason, FileLens shows an error instead of sharing a file that still contains the data.</li>
+  </ol>
+
+  <h2 id="limits">What is removed, and what is not</h2>
+  <div class="cols">
+    <div class="box ok">
+      <h3>Removed</h3>
+      <ul>
+        <li><strong>PDF:</strong> all document information fields (Author, Title, Subject, Keywords, Creator, Producer, dates and custom fields), the XMP metadata of the document and of each page, and private app data (<code>PieceInfo</code>) that editors such as Illustrator and Acrobat leave behind.</li>
+        <li><strong>DOCX, XLSX, PPTX:</strong> the core, extended and custom document properties: author, last modified by, company, manager, template, dates, revision, editing time and app name.</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <h3>Not removed</h3>
+      <ul>
+        <li>Anything in the document body: text, comments, tracked changes, hidden sheets or slides. FileLens reports them, but deleting them changes the content, so that stays your decision (see below).</li>
+        <li>Metadata inside images that are embedded in a document.</li>
+        <li>Password-protected PDFs: FileLens refuses to clean them, because rewriting would remove the protection. Remove the password first.</li>
+        <li>Old formats (<code>.doc</code>, <code>.xls</code>, <code>.ppt</code>) and OpenDocument files.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note"><strong>Digitally signed PDFs:</strong> any change to a signed PDF, including removing metadata, makes the signature invalid. Send signed documents as they are.</p>
+  <p>A PDF is rewritten completely rather than patched. PDF editors often only append changes to the end of the file, which leaves the old author name readable in the bytes; a full rewrite keeps only what the cleaned document still uses.</p>
+
+  <h2 id="body">Comments and tracked changes</h2>
+  <p>Comments and tracked changes are often more revealing than the properties: they contain names, earlier wording and internal remarks. Remove them in the app you edit the document with, before you export or share it:</p>
+  <ul>
+    <li><strong>Microsoft Word:</strong> on the <em>Review</em> tab, accept or reject all changes, then delete all comments.</li>
+    <li><strong>Google Docs:</strong> accept or reject all suggestions (<em>Tools → Review suggested edits</em>) and resolve or delete the comments.</li>
+    <li><strong>Excel:</strong> unhide and check hidden sheets, or delete the ones the recipient should not see.</li>
+  </ul>
+  <p>Then open the file in FileLens again: the comments and revision warnings should be gone, and you can share a cleaned copy.</p>
+
+  <h2 id="desktop">On a computer</h2>
+  <ul>
+    <li><strong>Word, Excel, PowerPoint for Windows:</strong> <em>File → Info → Check for Issues → Inspect Document</em> finds and removes properties, comments, revisions and hidden content.</li>
+    <li><strong>Adobe Acrobat Pro:</strong> the <em>Sanitize document</em> and <em>Remove hidden information</em> tools remove metadata and other hidden content from PDFs.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <details>
+    <summary>Does removing metadata change how the document looks?</summary>
+    <p>No. For Office files only the property parts are replaced with empty ones; every other part of the file is copied unchanged. A PDF is rewritten, but its pages, text and images stay the same.</p>
+  </details>
+  <details>
+    <summary>Is my file uploaded anywhere?</summary>
+    <p>No. FileLens works offline and has no servers, analytics or ad SDKs. The cleaned copy is created on your phone.</p>
+  </details>
+  <details>
+    <summary>Does WhatsApp or Gmail remove document metadata?</summary>
+    <p>Not in general. They send documents as files, so the author, dates and app information usually arrive unchanged. Clean the file before you send it.</p>
+  </details>
+  <details>
+    <summary>What about photos?</summary>
+    <p>Photos carry the GPS location where they were taken. You can check and remove it <a href="{{base}}">in your browser with FileLens Check</a>, or on Android with FileLens, which also removes the location when you share a photo.</p>
+  </details>
+  <details>
+    <summary>Is FileLens free?</summary>
+    <p>Yes. It is free, has no ads or in-app purchases, and its source code is public under the GPL-3.0 licence.</p>
+  </details>
+</article>

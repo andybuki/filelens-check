@@ -80,6 +80,15 @@ try {
   await page.setInputFiles('#file', join(fixtures, 'gps.png'));
   await page.waitForSelector('.photo dt');
 
+  // Guides: the English page links to them, and a guide renders without errors.
+  await page.goto(origin + '/', { waitUntil: 'networkidle' });
+  await page.click('.foot a[href="guides/"]');
+  await page.waitForSelector('.guide-list a');
+  await page.click('.guide-list a');
+  await page.waitForSelector('article h1');
+  assert.match(await page.textContent('article h1'), /PDF and Word/);
+  assert.match(await page.getAttribute('.cta .btn', 'href'), /utm_content%3Dguide-/);
+
   assert.deepEqual(outside, [], 'page made network requests');
   assert.deepEqual(errors, [], 'page logged errors');
   console.log('e2e: ok');
