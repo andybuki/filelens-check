@@ -84,6 +84,8 @@ h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; letter-spacing: -0.02
 .verdict.ok { background: var(--ok-tint); color: var(--ok); }
 
 .findings { display: grid; gap: 10px; margin-top: 18px; }
+.guide-link { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--accent-tint); font-weight: 600; }
+.guide-link a::before { content: "→ "; }
 .finding { border: 1px solid var(--line); border-inline-start-width: 4px; border-radius: 10px; padding: 12px 14px; }
 .finding.danger { border-inline-start-color: var(--danger); background: var(--danger-tint); }
 .finding.warning { border-inline-start-color: var(--warning); background: var(--warning-tint); }
@@ -168,5 +170,6 @@ details p { color: var(--muted); margin: 10px 0 0; }
 .box.warn { background: var(--warning-tint); }
 .box.warn h3 { color: var(--warning); }
 .note { border-inline-start: 4px solid var(--warning); background: var(--warning-tint); padding: 10px 14px; border-radius: 8px; }
+.other-langs { font-size: 14px; margin: 0 0 8px; }
 .guide-list { list-style: none; padding: 0; }
 .guide-list li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }

@@ -63,6 +63,8 @@ try {
   await page.setInputFiles('#file', join(fixtures, 'wedding_invitation.jpg'));
   await page.waitForSelector('.finding.danger');
   assert.match(await page.textContent('.verdict'), /Do not open/);
+  // ...links to the guide about this scam.
+  assert.equal(await page.getAttribute('.guide-link a', 'href'), 'guides/apk-disguised-as-photo/');
 
   // A photo without metadata.
   await page.setInputFiles('#file', join(fixtures, 'clean.jpg'));
@@ -75,6 +77,7 @@ try {
   await page.waitForSelector('.finding.danger');
   assert.match(await page.textContent('.finding h3'), /Android/);
   assert.doesNotMatch(await page.textContent('.result'), /Check another file|Danger/);
+  assert.equal(await page.$('.guide-link'), null, 'no English guide link on a page without the translated guide');
   await page.goto(origin + '/ar/', { waitUntil: 'networkidle' });
   assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
   await page.setInputFiles('#file', join(fixtures, 'gps.png'));
@@ -84,10 +87,24 @@ try {
   await page.goto(origin + '/', { waitUntil: 'networkidle' });
   await page.click('.foot a[href="guides/"]');
   await page.waitForSelector('.guide-list a');
-  await page.click('.guide-list a');
+  await page.click('.guide-list a[href="remove-metadata-pdf-word-android/"]');
   await page.waitForSelector('article h1');
   assert.match(await page.textContent('article h1'), /PDF and Word/);
   assert.match(await page.getAttribute('.cta .btn', 'href'), /utm_content%3Dguide-/);
+
+  // Hindi: the tool links to the Hindi guide, which links back to the English one.
+  await page.goto(origin + '/hi/', { waitUntil: 'networkidle' });
+  await page.setInputFiles('#file', join(fixtures, 'wedding_invitation.jpg'));
+  await page.waitForSelector('.guide-link a');
+  await page.click('.guide-link a');
+  await page.waitForSelector('article h1');
+  assert.equal(await page.getAttribute('html', 'lang'), 'hi');
+  assert.match(await page.textContent('article h1'), /APK/);
+  assert.match(await page.textContent('.cta h2'), /Android/);
+  await page.click('.other-langs a[hreflang="en"]');
+  await page.waitForSelector('article h1');
+  assert.match(await page.textContent('article h1'), /wedding invitation scam/);
+  assert.equal(await page.getAttribute('link[hreflang="hi"]', 'href'), 'https://andybuki.github.io/filelens-check/hi/guides/apk-disguised-as-photo/');
 
   assert.deepEqual(outside, [], 'page made network requests');
   assert.deepEqual(errors, [], 'page logged errors');

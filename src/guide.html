@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,11 @@
   <title>{{title|attr}}</title>
   <meta name="description" content="{{description|attr}}">
   <link rel="canonical" href="{{canonical}}">
+{{alternates}}
   <meta property="og:type" content="{{ogType}}">
   <meta property="og:title" content="{{title|attr}}">
   <meta property="og:description" content="{{description|attr}}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{ogLocale}}">
   <meta property="og:url" content="{{canonical}}">
   <meta property="og:image" content="https://andybuki.github.io/filelens-check/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,10 +24,10 @@
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="{{base}}" dir="ltr"><img src="{{base}}assets/lens_mark.svg" alt="" width="26" height="26"> FileLens <span>Check</span></a>
+    <a class="brand" href="{{home}}" dir="ltr"><img src="{{base}}assets/lens_mark.svg" alt="" width="26" height="26"> FileLens <span>Check</span></a>
     <nav class="bar-nav">
-      <a class="bar-link" href="{{base}}guides/">Guides</a>
-      <a class="bar-link" href="{{play}}header" rel="noopener">Android app</a>
+      <a class="bar-link" href="{{guidesHref}}">{{guidesLabel}}</a>
+      <a class="bar-link" href="{{play}}header" rel="noopener">{{navApp}}</a>
     </nav>
   </header>
 
@@ -35,25 +36,25 @@
 
     <section class="cta">
       <div class="cta-text">
-        <h2>Check and clean files on Android</h2>
-        <p>FileLens shows what a photo, PDF or Office file reveals before you share it, and shares a cleaned copy in one tap. It also checks files from WhatsApp, Telegram, email or your browser before you open them.</p>
+        <h2>{{ctaTitle}}</h2>
+        <p>{{ctaText}}</p>
         <ul class="ticks">
-          <li>No ads, no trackers, no account</li>
-          <li>Works offline, files never leave your phone</li>
-          <li>Free and open source (GPL-3.0)</li>
+          <li>{{tick1}}</li>
+          <li>{{tick2}}</li>
+          <li>{{tick3}}</li>
         </ul>
-        <a class="btn" href="{{play}}cta" rel="noopener">Get FileLens on Google Play</a>
+        <a class="btn" href="{{play}}cta" rel="noopener">{{ctaButton}}</a>
       </div>
       <div class="cta-shots">
-        <img src="{{base}}assets/app-trust.webp" alt="FileLens inspector showing a trust score for a file" width="270" height="480" loading="lazy">
-        <img src="{{base}}assets/app-privacy.webp" alt="FileLens privacy promise: no ads, no tracking" width="270" height="480" loading="lazy">
+        <img src="{{base}}assets/app-trust.webp" alt="{{shot1Alt|attr}}" width="270" height="480" loading="lazy">
+        <img src="{{base}}assets/app-privacy.webp" alt="{{shot2Alt|attr}}" width="270" height="480" loading="lazy">
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>No cookies, no analytics, no uploads. Made by the developer of <a href="{{play}}footer" rel="noopener">FileLens</a>.
-      <a href="https://github.com/andybuki/filelens-check" rel="noopener">Source code</a></p>
+    <p>{{footText}} <a href="{{play}}footer" rel="noopener">FileLens</a>.
+      <a href="https://github.com/andybuki/filelens-check" rel="noopener">{{sourceLink}}</a></p>
   </footer>
 </body>
 </html>
