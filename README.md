@@ -29,6 +29,46 @@ It is the web companion of [FileLens](https://play.google.com/store/apps/details
 an Android file manager that does all of this automatically when you share or
 open a file.
 
+## What it checks
+
+All checks are in [`src/core.js`](src/core.js) (detection) and
+[`app.js`](app.js) (photo metadata via exifr).
+
+**Real file type**, from the file's bytes, not its name:
+
+| Group | Recognised types |
+| --- | --- |
+| Programs | Android app (APK), Android code (DEX), Windows program (EXE/DLL), Linux/Android native program (ELF), Java program (JAR), web page (HTML, or text with a `<script>` tag near the start), script starting with `#!` |
+| Documents | PDF, Word (DOCX), Excel (XLSX), PowerPoint (PPTX), old Office (DOC/XLS/PPT), EPUB |
+| Archives | ZIP, RAR, 7-Zip, GZIP |
+| Media | JPEG, PNG, GIF, WebP, HEIC/AVIF, MP4/MOV, MP3, OGG/Opus |
+
+APK, JAR, Office and EPUB all start like a ZIP, so for ZIPs the entry names
+decide (`AndroidManifest.xml` + `classes*.dex` = APK, `word/` = Word, and so on).
+
+**Findings:**
+
+| Finding | Severity | Example |
+| --- | --- | --- |
+| Program with another extension | danger | an APK named `wedding_invitation.jpg` |
+| Other type mismatch | warning | a ZIP named `notes.txt` |
+| Double extension on a program | danger | `bill.pdf.apk` |
+| Right-to-left characters in the name | danger | `invitation[U+202E]gpj.apk` shown as `invitationkpa.jpg` |
+| Program with its correct extension | warning | `app.apk`: fine from a store, risky from a chat |
+| PDF with JavaScript, a launch action or embedded files | warning | `/JavaScript`, `/Launch`, `/EmbeddedFile` |
+| PDF that runs an action when opened | info | `/OpenAction` |
+| Office file with macros | danger | `vbaProject.bin` inside a DOCX/XLSX/PPTX |
+
+**Photos** (JPEG, PNG, WebP, HEIC): GPS location, date taken, camera make and
+model, owner name and serial number, editing software, caption, and an embedded
+preview thumbnail. Location, metadata and thumbnail can be removed from JPEG,
+PNG and WebP; HEIC is shown but not cleaned.
+
+**Limits:** no virus signatures, sandbox or full parsers. The PDF checks are a
+byte search, so a keyword inside a compressed object stream is missed. Old
+Office files (DOC/XLS) are not checked for macros. Ideas and false positives
+are welcome as [issues](https://github.com/andybuki/filelens-check/issues).
+
 ## Run it locally
 
 A small Node script (no dependencies) builds one static page per language
