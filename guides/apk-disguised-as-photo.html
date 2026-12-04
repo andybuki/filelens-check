@@ -1,0 +1,126 @@
+<!--guide
+{
+  "title": "APK disguised as a photo: how to spot the WhatsApp wedding invitation scam",
+  "description": "A \"wedding invitation\" or \"photo\" in WhatsApp can be an Android app that steals OTPs and bank access. How the trick works, how to spot a fake file before you open it, and what to do if you already installed it.",
+  "summary": "How a \"wedding invitation\" or photo in WhatsApp can be an Android app, how to check it before opening, and what to do if you installed it.",
+  "published": "2026-12-04",
+  "updated": "2026-12-04"
+}
+-->
+<article>
+  <p class="kicker">Guide · Scams</p>
+  <h1>APK disguised as a photo: how to spot the WhatsApp wedding invitation scam</h1>
+  <p class="lead">A message arrives in WhatsApp: "You are invited to our wedding", with a file that looks like an invitation card or a photo. Sometimes it comes from a number you know, because that person's phone was taken over first. The file is not a picture. It is an Android app (an APK), and once installed it can read your SMS codes and empty your bank account. This guide shows how the trick works and how to check a file before you open it.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#how">How the scam works</a></li>
+      <li><a href="#tricks">Three ways a file pretends to be a photo</a></li>
+      <li><a href="#spot">How to spot it before you tap</a></li>
+      <li><a href="#check">Check the file, step by step</a></li>
+      <li><a href="#installed">If you already installed it</a></li>
+      <li><a href="#protect">Protect your phone in two minutes</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="how">How the scam works</h2>
+  <ol class="steps">
+    <li><strong>The bait.</strong> A file named like <code>Wedding Invitation.apk</code>, <code>invitation.pdf.apk</code> or <code>photo.jpg</code> arrives with a friendly message: a wedding, a family photo, a parcel, an electricity bill or a government scheme.</li>
+    <li><strong>The install prompt.</strong> When you tap it, Android does not show a picture. It asks to <em>install an app</em>, or asks you to allow WhatsApp or your browser to <em>install unknown apps</em>. A real photo or PDF never needs this.</li>
+    <li><strong>The permissions.</strong> The app asks for SMS access or for <em>Accessibility</em>, often with a reason such as "required to view the invitation". With these it can read one-time passwords (OTPs) and see or control what is on your screen.</li>
+    <li><strong>The theft.</strong> The criminals use your OTPs to take over UPI, bank or WhatsApp accounts, and the app often sends the same "invitation" to your contacts, which is why it can come from someone you know.</li>
+  </ol>
+
+  <h2 id="tricks">Three ways a file pretends to be a photo</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Trick</th><th>What you see</th><th>What it really is</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Misleading name</strong></td><td>A file called "Wedding Invitation" or "Photo", sometimes with a card-like icon</td><td>An app: the name ends in <code>.apk</code>, but the chat may cut off the end of a long name</td></tr>
+        <tr><td><strong>Double extension</strong></td><td><code>invitation.pdf…</code> or <code>photo.jpg…</code></td><td><code>invitation.pdf.apk</code>: only the last ending counts</td></tr>
+        <tr><td><strong>Hidden characters</strong></td><td><code>invitationkpa.jpg</code></td><td><code>invitation[RLO]gpj.apk</code>: an invisible right-to-left character reverses the end of the name on screen, so <code>.apk</code> appears to be <code>.jpg</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A file can also be renamed outright, for example an app saved as <code>invitation.jpg</code>. The name then says nothing about the content; only the first bytes of the file show what it really is.</p>
+
+  <h2 id="spot">How to spot it before you tap</h2>
+  <div class="cols">
+    <div class="box warn">
+      <h3>Warning signs</h3>
+      <ul>
+        <li>The "photo" arrives as a <strong>document</strong> with a file name, not as a picture in the chat.</li>
+        <li>The name ends in <code>.apk</code>, has two endings, or looks oddly reversed (<code>kpa.jpg</code>).</li>
+        <li>Tapping it shows <em>Install</em>, or a request to allow installs from WhatsApp or Chrome.</li>
+        <li>The message pushes you to open it now, or the sender does not usually write like this.</li>
+      </ul>
+    </div>
+    <div class="box ok">
+      <h3>What is normal</h3>
+      <ul>
+        <li>Photos sent in WhatsApp appear as a preview of the picture inside the chat.</li>
+        <li>A real PDF invitation opens in a PDF viewer and never asks to install anything.</li>
+        <li>Real apps come from Google Play, not from a chat message.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note"><strong>The one rule to remember:</strong> if a picture, video or document asks you to install something or to allow installs, stop. Cancel, delete the file, and call the sender to ask whether they really sent it.</p>
+
+  <h2 id="check">Check the file, step by step</h2>
+  <p>You can check what a file really is without opening it. Both ways below read the file on your own device; nothing is uploaded.</p>
+  <h3>In your browser, on any device</h3>
+  <ol class="steps">
+    <li><strong>Save the file without opening it.</strong> In WhatsApp, use <em>Save</em> or <em>Download</em> on the document, or export it to your computer.</li>
+    <li><strong>Open <a href="{{check}}">FileLens Check</a></strong> and choose or drop the file. The page reads only the first bytes; it cannot upload anything.</li>
+    <li><strong>Read the result.</strong> "This .jpg is really: Android app (APK)", a double extension or hidden characters in the name mean the file is disguised. Delete it.</li>
+  </ol>
+  <h3>On Android</h3>
+  <ol class="steps">
+    <li><strong>Long-press the file in WhatsApp</strong> (or Telegram, Gmail, your browser) and tap <em>Share</em>.</li>
+    <li><strong>Choose <em>Inspect with FileLens</em>.</strong> <a href="{{play}}steps" rel="noopener">FileLens</a>, a free file manager, shows the real type of the file and flags a mismatch, a double extension or hidden characters, without opening or installing it.</li>
+  </ol>
+
+  <h2 id="installed">If you already installed it</h2>
+  <p>Act quickly, in this order:</p>
+  <ol class="steps">
+    <li><strong>Cut the connection.</strong> Turn on airplane mode, or remove the SIM card, so the app cannot receive or forward your SMS codes.</li>
+    <li><strong>Call your bank</strong> from another phone if you can, and ask them to block cards, UPI and net banking. Use the number printed on your card or the bank's official website, not a number from a message.</li>
+    <li><strong>Remove the app.</strong> In <em>Settings → Accessibility</em>, turn off any service you do not recognise. Then in <em>Settings → Apps</em>, find the app installed most recently and uninstall it. If it refuses to uninstall, check <em>Device admin apps</em> in the security settings and remove it there first.</li>
+    <li><strong>Scan the phone.</strong> Open Google Play, tap your profile picture, then <em>Play Protect → Scan</em>.</li>
+    <li><strong>Change your passwords from another device:</strong> email, banking and UPI PINs, then turn on two-step verification in WhatsApp (<em>Settings → Account → Two-step verification</em>).</li>
+    <li><strong>Report it.</strong> In India, call the cybercrime helpline <strong>1930</strong> or report at <code>cybercrime.gov.in</code>, especially if money was taken: the sooner you report, the better the chance of stopping the transfer. In other countries, contact your bank and the police.</li>
+    <li><strong>Warn your contacts</strong> that a message with an "invitation" from your number is not from you.</li>
+  </ol>
+  <p>If you are not sure the phone is clean after this, back up your photos and contacts and reset the phone to factory settings.</p>
+
+  <h2 id="protect">Protect your phone in two minutes</h2>
+  <ul>
+    <li><strong>Keep "Install unknown apps" off.</strong> In <em>Settings → Apps → Special app access → Install unknown apps</em> (the path differs slightly between phones), make sure WhatsApp, Telegram, Chrome and your file manager are set to <em>Not allowed</em>.</li>
+    <li><strong>Turn off automatic downloads</strong> of documents in WhatsApp (<em>Settings → Storage and data → Media auto-download</em>).</li>
+    <li><strong>Keep Play Protect on</strong> and install apps only from Google Play.</li>
+    <li><strong>Never share an OTP</strong>, not even with someone who says they are from your bank.</li>
+  </ul>
+
+  <h2 id="faq">Questions</h2>
+  <details>
+    <summary>Can just receiving the file harm my phone?</summary>
+    <p>An APK cannot install itself by being received or downloaded. The danger starts when you tap <em>Install</em> and then grant the permissions it asks for.</p>
+  </details>
+  <details>
+    <summary>Is FileLens Check an antivirus?</summary>
+    <p>No. It shows what a file really is and whether its name is disguised. It does not know every malicious app. A disguised name is already a reason not to open the file.</p>
+  </details>
+  <details>
+    <summary>Is my file uploaded when I check it?</summary>
+    <p>No. FileLens Check runs in your browser and its security policy blocks all network connections from the page. The FileLens app works offline and has no servers.</p>
+  </details>
+  <details>
+    <summary>The message came from a friend. Is it safe?</summary>
+    <p>Not necessarily. These apps spread through the contacts of people who installed them. Call your friend and ask before you open anything.</p>
+  </details>
+  <details>
+    <summary>Is FileLens free?</summary>
+    <p>Yes. It is free, has no ads or in-app purchases, and its source code is public under the GPL-3.0 licence.</p>
+  </details>
+</article>

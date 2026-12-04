@@ -15,6 +15,7 @@ const listFormat = (items) => {
 
 const IMAGE_KINDS = new Set(['jpeg', 'png', 'webp', 'heic', 'gif']);
 const EXT = { jpeg: 'jpg', png: 'png', webp: 'webp' };
+const FAKE_FILE_CODES = new Set(['mismatchRisky', 'riskyType', 'doubleExt', 'bidi']);
 
 // Small DOM helper: el('p', {class: 'x'}, 'text', child). Text is always set as text, never HTML.
 function el(tag, attrs = {}, ...children) {
@@ -153,6 +154,11 @@ async function handle(file) {
 
   const parts = [header];
   if (check.findings.length) parts.push(el('div', { class: 'findings' }, check.findings.map(findingCard)));
+  // A disguised file gets a link to the guide about this scam, where the page's language has one.
+  const guide = L.guides && L.guides.fakeFile;
+  if (guide && check.findings.some((f) => FAKE_FILE_CODES.has(f.code))) {
+    parts.push(el('p', { class: 'guide-link' }, el('a', { href: guide.href }, guide.title)));
+  }
 
   if (isImage) {
     const panel = el('div', { class: 'photo' });
