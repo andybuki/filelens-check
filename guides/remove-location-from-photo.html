@@ -1,0 +1,115 @@
+<!--guide
+{
+  "title": "How to remove the location from a photo before you send it",
+  "description": "Phone photos store the exact GPS position where they were taken. How to see it, which ways of sending keep it (WhatsApp documents, email, Telegram files), and how to remove it on Android or in your browser.",
+  "summary": "See the GPS position hidden in a photo, learn which ways of sending keep it, and remove it on Android or in your browser.",
+  "published": "2026-12-15",
+  "updated": "2026-12-15"
+}
+-->
+<article>
+  <p class="kicker">Guide · Photos</p>
+  <h1>How to remove the location from a photo before you send it</h1>
+  <p class="lead">When location is on in your camera app, every photo stores the exact place it was taken, often accurate to a few metres. You do not see it in the picture, but anyone who gets the original file can open it on a map: your home, your children's school, the place you go every morning. This guide shows how to check a photo, which ways of sending keep the location, and how to remove it before you share.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#what">What a photo stores</a></li>
+      <li><a href="#apps">Which ways of sending keep the location</a></li>
+      <li><a href="#check">Check if a photo has a location</a></li>
+      <li><a href="#android">Remove it on Android</a></li>
+      <li><a href="#browser">Remove it in your browser, on any device</a></li>
+      <li><a href="#camera">Stop saving the location for new photos</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="what">What a photo stores</h2>
+  <p>Next to the image itself, a photo file carries a block of data called EXIF. It is written by the camera app and usually contains:</p>
+  <ul>
+    <li><strong>GPS position</strong>: latitude and longitude, sometimes altitude and direction, when location was on.</li>
+    <li><strong>Date and time</strong> the photo was taken.</li>
+    <li><strong>Phone make and model</strong>, and the camera settings.</li>
+    <li>Sometimes the <strong>owner's name</strong>, a serial number, the editing app, and a small <strong>preview image</strong> that can still show the original picture after cropping.</li>
+  </ul>
+  <p>One photo with a location shows where it was taken. A few photos taken at home or near a school show where you live and when you are there.</p>
+
+  <h2 id="apps">Which ways of sending keep the location</h2>
+  <p>It depends less on the app than on <em>how</em> you send the photo. A photo sent as a picture is usually re-compressed, and the metadata is dropped in that copy. A photo sent as a file arrives exactly as it is.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>How you send it</th><th>Location usually</th></tr></thead>
+      <tbody>
+        <tr><td>WhatsApp, as a photo (from the gallery button)</td><td>Removed in the copy the recipient gets</td></tr>
+        <tr><td><strong>WhatsApp, as a document</strong></td><td><strong>Kept</strong>: the original file is sent</td></tr>
+        <tr><td>Telegram, as a compressed photo</td><td>Removed</td></tr>
+        <tr><td><strong>Telegram, "send as file" or uncompressed</strong></td><td><strong>Kept</strong></td></tr>
+        <tr><td><strong>Email attachment</strong></td><td><strong>Kept</strong></td></tr>
+        <tr><td><strong>Google Drive, Dropbox or other cloud links</strong></td><td><strong>Kept</strong>, unless the service has an option to remove it</td></tr>
+        <tr><td><strong>Bluetooth, Quick Share, USB cable</strong></td><td><strong>Kept</strong></td></tr>
+        <tr><td>Instagram, Facebook posts</td><td>Not shown to other people, but the platform receives the original</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Apps change how they handle photos.</strong> Newer Android versions also try to hide location from apps in some cases, but not for every way of sharing. When the location matters, remove it yourself instead of relying on the app you send with.</p>
+
+  <h2 id="check">Check if a photo has a location</h2>
+  <ul>
+    <li><strong>Google Photos or your gallery:</strong> open the photo and swipe up, or tap the info (ⓘ) icon. If a map or a place name appears, the location is stored.</li>
+    <li><strong><a href="{{check}}">FileLens Check</a></strong> in your browser shows the exact coordinates, date, camera and other hidden details, with a link to the place on a map. The photo is read on your device and never uploaded.</li>
+    <li><strong><a href="{{play}}check" rel="noopener">FileLens</a></strong> on Android: tap the photo, or Share → <em>Inspect with FileLens</em>. The <em>Risks</em> tab shows "Photo contains GPS location".</li>
+  </ul>
+
+  <h2 id="android">Remove it on Android</h2>
+  <h3>From the share menu, every time</h3>
+  <ol class="steps">
+    <li><strong>Select the photo</strong> in your gallery or Google Photos and tap <em>Share</em>.</li>
+    <li><strong>Choose <em>Share without location</em></strong>. This option appears in the share menu once <a href="{{play}}steps" rel="noopener">FileLens</a>, a free file manager, is installed.</li>
+    <li><strong>Pick the app</strong> you want to send with. FileLens sends a copy without the GPS position and keeps your original photo unchanged.</li>
+  </ol>
+  <h3>Clean a copy first</h3>
+  <ol class="steps">
+    <li><strong>Open the photo in FileLens</strong> and check what the <em>Risks</em> tab shows.</li>
+    <li><strong>Tap <em>Share cleaned copy</em></strong>. FileLens creates a copy named for example <code>holiday_clean.jpg</code> without the location and camera data, and opens the share menu. Your original stays unchanged.</li>
+  </ol>
+  <h3>Built into some phones</h3>
+  <ul>
+    <li><strong>Samsung Gallery:</strong> when you share, look for a <em>Remove location data</em> option at the top of the share sheet.</li>
+    <li><strong>Google Photos:</strong> you can remove a location that Google Photos estimated, and its settings have an option to remove location from items shared by link. That option does not apply to other ways of sending.</li>
+  </ul>
+
+  <h2 id="browser">Remove it in your browser, on any device</h2>
+  <p>On a computer, an iPhone or a phone without FileLens:</p>
+  <ol class="steps">
+    <li><strong>Open <a href="{{check}}">FileLens Check</a></strong> and choose or drop the photo.</li>
+    <li><strong>Look at what it found</strong>: location, date, camera and more.</li>
+    <li><strong>Tap <em>Remove hidden details</em></strong> and download the cleaned copy. The image is not re-compressed, so its quality stays the same, and it keeps its orientation.</li>
+  </ol>
+  <p>Cleaning works for JPEG, PNG and WebP. HEIC photos from iPhones and some Android phones can be checked but not cleaned in the browser: send them as JPEG, or clean them on Android with FileLens.</p>
+
+  <h2 id="camera">Stop saving the location for new photos</h2>
+  <p>If you never need the location in your photos, turn it off in the camera app. The setting is usually called <em>Save location</em> or <em>Location tags</em> in the camera's settings. Photos you already took keep their location until you remove it.</p>
+  <p>If you like seeing your photos on a map, keep it on and remove the location only when you send a photo to someone else.</p>
+
+  <h2 id="faq">Questions</h2>
+  <details>
+    <summary>Does WhatsApp remove the location from photos?</summary>
+    <p>When you send a photo as a photo, the recipient usually gets a re-compressed copy without the location. When you send it as a document, which many people do to keep the full quality, the original file with its location is sent. Clean the photo first if you send it as a document.</p>
+  </details>
+  <details>
+    <summary>Does a screenshot have a location?</summary>
+    <p>Screenshots usually have no GPS position, but they can show other things on the screen: notifications, names, a map. Check what is visible before you send one.</p>
+  </details>
+  <details>
+    <summary>Does removing the location reduce the photo quality?</summary>
+    <p>No. Both FileLens and FileLens Check remove only the metadata blocks; the image data is copied unchanged.</p>
+  </details>
+  <details>
+    <summary>Is my photo uploaded anywhere?</summary>
+    <p>No. FileLens Check runs in your browser and its security policy blocks every network connection from the page. The FileLens app works offline and has no servers.</p>
+  </details>
+  <details>
+    <summary>What about documents?</summary>
+    <p>PDF, Word, Excel and PowerPoint files carry the author's name, company and dates instead of a location. See <a href="{{home}}guides/remove-metadata-pdf-word-android/">how to remove metadata from PDF and Word files on Android</a>.</p>
+  </details>
+</article>

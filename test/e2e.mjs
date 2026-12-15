@@ -51,6 +51,8 @@ try {
   await page.setInputFiles('#file', join(fixtures, 'gps.jpg'));
   await page.waitForSelector('.photo dt');
   assert.match(await page.textContent('.photo dl'), /Exact location.*48\.858/s);
+  // ...links to the guide about removing the location.
+  assert.equal(await page.getAttribute('.photo .guide-link a', 'href'), 'guides/remove-location-from-photo/');
   await page.click('.clean');
   await page.waitForSelector('.cleaned a');
   assert.match(await page.textContent('.cleaned'), /Done\./);
@@ -82,6 +84,7 @@ try {
   assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
   await page.setInputFiles('#file', join(fixtures, 'gps.png'));
   await page.waitForSelector('.photo dt');
+  assert.equal(await page.$('.photo .guide-link'), null, 'no guide link on a page without the translated guide');
 
   // Guides: the English page links to them, and a guide renders without errors.
   await page.goto(origin + '/', { waitUntil: 'networkidle' });
@@ -94,6 +97,9 @@ try {
 
   // Hindi: the tool links to the Hindi guide, which links back to the English one.
   await page.goto(origin + '/hi/', { waitUntil: 'networkidle' });
+  await page.setInputFiles('#file', join(fixtures, 'gps.jpg'));
+  await page.waitForSelector('.photo .guide-link a');
+  assert.match(await page.textContent('.photo .guide-link a'), /लोकेशन/);
   await page.setInputFiles('#file', join(fixtures, 'wedding_invitation.jpg'));
   await page.waitForSelector('.guide-link a');
   await page.click('.guide-link a');
