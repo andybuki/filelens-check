@@ -170,6 +170,11 @@ async function handle(file) {
       } else {
         panel.append(el('p', { class: 'hint' }, t('cantClean', { type: label })));
       }
+      // A photo with a GPS position gets a link to the guide about sending photos safely.
+      const locGuide = L.guides && L.guides.location;
+      if (locGuide && facts.some((f) => f.key === 'location')) {
+        panel.append(el('p', { class: 'guide-link' }, el('a', { href: locGuide.href }, locGuide.title)));
+      }
     } else {
       panel.append(el('h2', {}, t('noHiddenTitle')), el('p', { class: 'muted' }, t('noHiddenText')));
     }

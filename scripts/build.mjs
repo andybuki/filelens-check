@@ -270,7 +270,7 @@ const guides = loadGuides(languages);
 
 // Guides the tool page links to from a result, by topic, in the page's language
 // only (no English fallback on translated pages).
-const TOOL_GUIDES = { fakeFile: 'apk-disguised-as-photo' };
+const TOOL_GUIDES = { fakeFile: 'apk-disguised-as-photo', location: 'remove-location-from-photo' };
 function toolGuides(lang) {
   const out = {};
   for (const [topic, slug] of Object.entries(TOOL_GUIDES)) {
