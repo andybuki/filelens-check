@@ -4,7 +4,7 @@
 camera and date hidden in a photo and removes them, and tells you what a file
 really is — for example an Android app (APK) disguised as `invitation.jpg`.
 
-**→ https://andybuki.github.io/filelens-check/**
+**→ https://check.filelens.net/**
 
 Available in 15 languages: English, العربية, Deutsch, Español, Français,
 हिन्दी, Italiano, 日本語, 한국어, Polski, Português, Русский, Türkçe,

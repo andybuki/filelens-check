@@ -104,7 +104,7 @@ try {
   await page.click('.other-langs a[hreflang="en"]');
   await page.waitForSelector('article h1');
   assert.match(await page.textContent('article h1'), /wedding invitation scam/);
-  assert.equal(await page.getAttribute('link[hreflang="hi"]', 'href'), 'https://andybuki.github.io/filelens-check/hi/guides/apk-disguised-as-photo/');
+  assert.equal(await page.getAttribute('link[hreflang="hi"]', 'href'), 'https://check.filelens.net/hi/guides/apk-disguised-as-photo/');
 
   assert.deepEqual(outside, [], 'page made network requests');
   assert.deepEqual(errors, [], 'page logged errors');
